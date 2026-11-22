@@ -30,5 +30,5 @@ SELECT
     AND SC6.D_E_L_E_T_ = ' '
     WHERE
     SC5.D_E_L_E_T_ = ' '
-    SC5.C5_CLIENTE = 'C00001'
+    AND SC5.C5_CLIENTE = 'C00001'
     ORDER BY SC5.C5_NUM ASC;
