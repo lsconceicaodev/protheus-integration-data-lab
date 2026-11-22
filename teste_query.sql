@@ -1,21 +1,21 @@
 /*
-SELECT 
+SELECT -- Seleciona colunas da tabela mencionada no FROM
     E1_CLIENTE,
     E1_NUM,
     E1_VENCTO,
     E1_SALDO
-FROM SE1010
-WHERE D_E_L_E_T_ = ' '
-AND E1_SALDO > 0
-AND E1_VENCTO < '20261120'
-ORDER BY E1_VENCTO ASC;
+FROM SE1010 -- Tabela de consulta
+WHERE D_E_L_E_T_ = ' ' -- Confirmando que a query não trará elementos logicamente excluidos
+AND E1_SALDO > 0 -- Se o saldo foi maior que 0, o cliente possui débitos
+AND E1_VENCTO < '20261120' -- Se o vencimento for menor que 2026/11/20, o cliente possui atraso
+ORDER BY E1_VENCTO ASC; -- Ordena a consulta por vencimento em ordem crescente
 */
 
 -- DIGITAR COMANDO NO TERMINAL - sqlite3 -header -column protheus_lab.db
 -- SE NÃO FOR DIRETO, POPULAR NOVAMENTE O protheus_lab.db com o prompt sqlite3 protheus_lab.db < schema_protheus.sql
 
 
-SELECT
+SELECT -- Selecionando as colunas/valores da tabela (SC5 e SC6)
     SC5.C5_FILIAL,
     SC5.C5_NUM,
     SC5.C5_CLIENTE,
@@ -23,12 +23,12 @@ SELECT
     SC6.C6_PRODUTO,
     SC6.C6_QTDVEN,
     SC6.C6_VALOR
-    FROM SC5010 SC5
-    INNER JOIN SC6010 SC6
-    ON SC6.C6_FILIAL = SC5.C5_FILIAL
-    AND SC6.C6_NUM = SC5.C5_NUM
-    AND SC6.D_E_L_E_T_ = ' '
+    FROM SC5010 SC5 -- Atribuição de nome da tabela para apelido. Mais facil de mencionar.
+    INNER JOIN SC6010 SC6 -- Atribuição de nome da tabela para apelido. Mais facil de mencionar.
+    ON SC6.C6_FILIAL = SC5.C5_FILIAL --INNER JOIN unindo uma coluna de duas tabelas
+    AND SC6.C6_NUM = SC5.C5_NUM --INNER JOIN unindo uma coluna de duas tabelas
+    AND SC6.D_E_L_E_T_ = ' ' -- Confirmando que a query não trará elementos logicamente excluidos.
     WHERE
-    SC5.D_E_L_E_T_ = ' '
-    AND SC5.C5_CLIENTE = 'C00001'
-    ORDER BY SC5.C5_NUM ASC;
+    SC5.D_E_L_E_T_ = ' ' -- Confirmando que a query não trará elementos logicamente excluidos.
+    AND SC5.C5_CLIENTE = 'C00001' -- Parametro para pesquisar apenas do cliente C00001
+    ORDER BY SC5.C5_NUM ASC; -- Ordena a consulta por número de pedido em ordem crescente
