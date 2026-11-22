@@ -1,3 +1,4 @@
+/*
 SELECT 
     E1_CLIENTE,
     E1_NUM,
@@ -8,6 +9,26 @@ WHERE D_E_L_E_T_ = ' '
 AND E1_SALDO > 0
 AND E1_VENCTO < '20261120'
 ORDER BY E1_VENCTO ASC;
+*/
 
 -- DIGITAR COMANDO NO TERMINAL - sqlite3 -header -column protheus_lab.db
 -- SE NÃO FOR DIRETO, POPULAR NOVAMENTE O protheus_lab.db com o prompt sqlite3 protheus_lab.db < schema_protheus.sql
+
+
+SELECT
+    SC5.C5_FILIAL,
+    SC5.C5_NUM,
+    SC5.C5_CLIENTE,
+    SC5.C5_EMISSAO,
+    SC6.C6_PRODUTO,
+    SC6.C6_QTDVEN,
+    SC6.C6_VALOR
+    FROM SC5010 SC5
+    INNER JOIN SC6010 SC6
+    ON SC6.C6_FILIAL = SC5.C5_FILIAL
+    AND SC6.C6_NUM = SC5.C5_NUM
+    AND SC6.D_E_L_E_T_ = ' '
+    WHERE
+    SC5.D_E_L_E_T_ = ' '
+    SC5.C5_CLIENTE = 'C00001'
+    ORDER BY SC5.C5_NUM ASC;
