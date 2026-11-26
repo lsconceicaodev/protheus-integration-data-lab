@@ -14,7 +14,7 @@ ORDER BY E1_VENCTO ASC; -- Ordena a consulta por vencimento em ordem crescente
 -- DIGITAR COMANDO NO TERMINAL - sqlite3 -header -column protheus_lab.db
 -- SE NÃO FOR DIRETO, POPULAR NOVAMENTE O protheus_lab.db com o prompt sqlite3 protheus_lab.db < schema_protheus.sql
 
-
+/*
 SELECT -- Selecionando as colunas/valores da tabela (SC5 e SC6).
     SC5.C5_FILIAL AS FILIAL,
     SC5.C5_NUM AS PEDIDO,
@@ -32,3 +32,30 @@ SELECT -- Selecionando as colunas/valores da tabela (SC5 e SC6).
     SC5.D_E_L_E_T_ = ' ' -- Confirmando que a query não trará elementos logicamente excluidos.
     AND SC5.C5_CLIENTE = 'C00001' -- Parametro para pesquisar apenas do cliente C00001.
     ORDER BY SC5.C5_NUM ASC; -- Ordena a consulta por número de pedido em ordem crescente.
+*/
+
+SELECT -- Mostrando Pedidos Prontos/Pendentes de três tabelas (SC5, SC6 E SF2)
+    SC5.C5_NUM AS N,
+    SC5.C5_CLIENTE AS CLIENTE,
+    SC5.C5_EMISSAO AS EMISSAO,
+    SUM(SC6.C6_VALOR) AS TOTAL_PEDIDO,
+    SF2.F2_DOC
+FROM SC5010 SC5
+INNER JOIN SC6010 SC6
+    ON SC6.C6_FILIAL = SC5.C5_FILIAL
+    AND SC6.C6_NUM = SC5.C5_NUM
+    AND SC6.D_E_L_E_T_ = ' '
+LEFT JOIN SF2010 SF2
+    ON SF2.F2_FILIAL = SC5.C5_FILIAL
+    AND SF2.F2_DOC = SC5.C5_NOTA
+    AND SF2.F2_SERIE = SC5.C5_SERIE
+    AND SF2.D_E_L_E_T_ = ' '
+WHERE 
+    SC5.D_E_L_E_T_ = ' '
+GROUP BY
+    SC5.C5_NUM,
+    SC5.C5_CLIENTE,
+    SC5.C5_EMISSAO,
+    SF2.F2_DOC
+ORDER BY 
+    SC5.C5_NUM ASC;
