@@ -1,12 +1,9 @@
 {
   "name": "Protheus Data & Integration Lab",
-  "image": "mcr.microsoft.com/devcontainers/universal:2",
-  "customizations": {
-    "vscode": {
-      "extensions": [
-        "alexcvzz.vscode-sqlite"
-      ]
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+  "features": {
+    "ghcr.io/devcontainers-contrib/features/apt-get-packages:1": {
+      "packages": "sqlite3"
     }
-  },
-  "postCreateCommand": "sudo apt-get update && sudo apt-get install -y sqlite3"
+  }
 }
