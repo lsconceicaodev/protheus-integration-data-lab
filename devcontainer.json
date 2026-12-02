@@ -1,0 +1,4 @@
+{
+  "name": "Protheus Data & Integration Lab",
+  "image": "mcr.microsoft.com/devcontainers/universal:2"
+}
