@@ -1,9 +1,4 @@
 {
   "name": "Protheus Data & Integration Lab",
-  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
-  "features": {
-    "ghcr.io/devcontainers-contrib/features/apt-get-packages:1": {
-      "packages": "sqlite3"
-    }
-  }
+  "image": "mcr.microsoft.com/devcontainers/universal:2"
 }
