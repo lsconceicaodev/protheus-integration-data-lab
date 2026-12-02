@@ -1,12 +1,10 @@
 {
   "name": "Protheus Data & Integration Lab",
-  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+  "image": "mcr.microsoft.com/devcontainers/universal:2",
   "customizations": {
     "vscode": {
       "extensions": [
-        "alexcvzz.vscode-sqlite",
-        "mtxr.sqltools",
-        "mtxr.sqltools-driver-sqlite"
+        "alexcvzz.vscode-sqlite"
       ]
     }
   },
