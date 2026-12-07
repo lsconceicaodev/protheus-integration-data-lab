@@ -1,4 +1,23 @@
 {
   "name": "Protheus Data & Integration Lab",
-  "image": "mcr.microsoft.com/devcontainers/universal:2"
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+  "features": {
+    "ghcr.io/devcontainers-extra/features/apt-packages:1": {
+      "packages": "sqlite3"
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "alexcvzz.vscode-sqlite"
+      ],
+      "settings": {
+        "chat.commandCenter.enabled": false,
+        "workbench.secondarySideBar.defaultVisibility": "hidden",
+        "terminal.integrated.gpuAcceleration": "off",
+        "files.autoSave": "afterDelay",
+        "files.autoSaveDelay": 1000
+      }
+    }
+  }
 }
