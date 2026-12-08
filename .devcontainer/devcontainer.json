@@ -1,16 +1,17 @@
 {
   "name": "Protheus Data & Integration Lab",
-  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
-  "postCreateCommand": "sudo apt-get update && sudo apt-get install -y --no-install-recommends sqlite3",
+  "image": "mcr.microsoft.com/devcontainers/base:alpine",
   "customizations": {
     "vscode": {
       "extensions": [
-        "alexcvzz.vscode-sqlite"
+        "qwtel.sqlite-viewer"
       ],
       "settings": {
         "chat.commandCenter.enabled": false,
         "workbench.secondarySideBar.defaultVisibility": "hidden",
         "terminal.integrated.gpuAcceleration": "off",
+        "git.autofetch": false,
+        "extensions.autoUpdate": false,
         "files.autoSave": "afterDelay",
         "files.autoSaveDelay": 1000
       }
