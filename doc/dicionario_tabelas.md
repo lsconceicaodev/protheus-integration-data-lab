@@ -6,8 +6,8 @@ Este documento registra as convenções estruturais e os relacionamentos simulad
 * **Nomenclatura de Tabelas (`XXX010`):** Os 3 primeiros caracteres identificam a entidade (`SC5`, `SC6`, `SF2`, `SE1`), seguidos pelo grupo de empresa (`01`) e controle de compartilhamento (`0`).
 * **Prefixo de Campos (`XX_`):** Cada tabela utiliza as duas últimas letras do seu alias como prefixo de coluna (ex.: `SC5` $\rightarrow$ `C5_NUM`, `SE1` $\rightarrow$ `E1_SALDO`).
 * **Exclusão Lógica (`D_E_L_E_T_`):** Na coluna D_E_L_E_T_ fica vazio se não houver exclusão, mas para os itens que não estão ativos (excluidos) fica o *.
-* Isso se chama exclusão lógica e isso é diferente da gestão de banco de dados convencional porque você não lida com exclusão física para evitar perda de dados caso seja necessário reintegra-los a consulta.
-* Esquecer esse filtro no ON de um LEFT JOIN faz com que a base inteira apareça na consulta, prejudicando o desempenho lógico e poluindo a consulta.
+Isso se chama exclusão lógica e isso é diferente da gestão de banco de dados convencional porque você não lida com exclusão física para evitar perda de dados caso seja necessário reintegra-los a consulta.
+Esquecer esse filtro no ON de um LEFT JOIN faz com que a base inteira apareça na consulta, prejudicando o desempenho lógico e poluindo a consulta.
 * **Formato de Datas:** Armazenadas como texto no padrão `AAAAMMDD` (`VARCHAR(8)`).
 
 ## 2. Mapeamento das Tabelas Utilizadas
@@ -20,6 +20,6 @@ Este documento registra as convenções estruturais e os relacionamentos simulad
 | **SE1010** | Contas a Receber (Títulos Financeiros) | `E1_FILIAL + E1_PREFIXO + E1_NUM` | `E1_EMISSAO`, `E1_VENCTO`, `E1_VALOR`, `E1_SALDO` |
 
 ## 3. Relacionamentos (Joins)
-* **Pedido $\rightarrow$ Itens (`SC5010` $\rightarrow$ `SC6010`):** `C5_FILIAL = C6_FILIAL` e `C5_NUM = C6_NUM`.
-* **Pedido $\rightarrow$ Nota Fiscal (`SC5010` $\rightarrow$ `SF2010`):** ˋC5_FILIAL = F2_FILIALˋ, ˋC5_NOTA = F2_DOCˋ e ˋC5_SERIE = F2_SERIEˋ.
-* **Nota Fiscal $\rightarrow$ Contas a Receber (`SF2010` $\rightarrow$ `SE1010`):** ˋF2_PREFIXO = E1_SERIEˋ e ˋF2_DOC = E1_NUMˋ.
+* **Pedido -> Itens (`SC5010` -> `SC6010`):** `C5_FILIAL = C6_FILIAL` e `C5_NUM = C6_NUM`.
+* **Pedido -> Nota Fiscal (`SC5010` -> `SF2010`):** `C5_FILIAL = F2_FILIAL`, `C5_NOTA = F2_DOC` e `C5_SERIE = F2_SERIE`.
+* **Nota Fiscal -> Contas a Receber (`SF2010` -> `SE1010`):** `F2_SERIE = E1_PREFIXO`, `F2_DOC = E1_NUM` e `F2_FILIAL = E1_FILIAL`.
