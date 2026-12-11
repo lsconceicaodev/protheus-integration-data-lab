@@ -17,7 +17,7 @@ CREATE TABLE SC6010 (
     C6_FILIAL  VARCHAR(2)  NOT NULL,
     C6_ITEM    VARCHAR(2)  NOT NULL,
     C6_NUM     VARCHAR(6)  NOT NULL, -- Chave estrangeira lógica para C5_NUM
-    C6_PRODUTO VARCHAR(15) NOT NULL,
+    C6_PRODUTO VARCHAR(15) NOT NULL, -- Código do produto vendido junto com C6_FILIAL
     C6_QTDVEN  DECIMAL(12,2) NOT NULL,
     C6_PRCVEN  DECIMAL(12,2) NOT NULL,
     C6_VALOR   DECIMAL(12,2) NOT NULL,
@@ -55,4 +55,26 @@ CREATE TABLE SE1010 (
     E1_SALDO   DECIMAL(12,2) NOT NULL, -- 0.00 quando baixado totalmente
     D_E_L_E_T_ VARCHAR(1)  DEFAULT ' ',
     R_E_C_N_O_ INTEGER     PRIMARY KEY
+);
+
+-- 5. SA1: Cadastro de Cliente (Cadastro/BackOffice)
+CREATE TABLE SA1010 (
+    A1_FILIAL VARCHAR(2),
+    A1_COD VARCHAR(6),
+    A1_LOJA VARCHAR(2),
+    A1_NOME VARCHAR(40),
+    A1_CGC VARCHAR(14), --CPF/CNPJ
+    A1_EST VARCHAR(2), -- UF
+    D_E_L_E_T_ VARCHAR(1) DEFAULT ' '
+);
+
+
+-- 6. SB1: Cadastro de Produto
+CREATE TABLE SB1010 (
+    B1_FILIAL VARCHAR(2),
+    B1_COD VARCHAR(15), -- identificador único do produto junto com filial
+    B1_DESC VARCHAR(50),
+    B1_TIPO VARCHAR(2), -- ex.: 'PA' para Produto Acabado, 'SV' para Serviço
+    B1_UM VARCHAR(2), -- Ex.: un ou cx
+    D_E_L_E_T_ VARCHAR(1) DEFAULT ' '
 );
