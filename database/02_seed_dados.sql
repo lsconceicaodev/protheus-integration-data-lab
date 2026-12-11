@@ -21,3 +21,13 @@ INSERT INTO SE1010 VALUES ('01', '1  ', '000005001', '01', 'NF ', 'C00001', '01'
 -- Título 2: Em Aberto (Data de baixa vazia, Saldo 4200)
 INSERT INTO SE1010 VALUES ('01', '1  ', '000005002', '01', 'NF ', 'C00002', '01', '20261106', '20261120', '        ', 4200.00, 4200.00, ' ', 2);
 INSERT INTO SE1010 VALUES ('01', '1  ', '000005003', '01', 'NF ', 'C00003', '01', '20261010', '20261010', '        ', 1850.00, 1850.00, ' ', 3);
+-- Inserindo Produtos Cadastrados (SB1010) - Colunas explicitas para facilitar visualização e mantendo autoincrement no INSERT INTO
+INSERT INTO SB1010 (B1_FILIAL, B1_COD, B1_DESC, B1_TIPO, B1_UM, D_E_L_E_T_) VALUES
+('01', 'PROD-SRV-01', 'SERVICO DE IMPLANTACAO ERP', 'SV', 'HR', ' '),
+('01', 'PROD-LIC-02', 'LICENCA DE USO MENSAL',      'SV', 'UN', ' '),
+('01', 'PROD-API-05', 'MODULO INTEGRACAO REST API', 'PA', 'UN', ' '),
+('01', 'PROD-SUP-09', 'SUPORTE TECNICO DEDICADO',   'SV', 'HR', ' ');
+-- Inserindo Clientes Cadastrados (SA1010) - Colunas explicitas para facilitar visualização e mantendo autoincrement no INSERT INTO
+INSERT INTO SA1010 (A1_FILIAL, A1_COD, A1_LOJA, A1_NOME, A1_CGC, A1_EST, D_E_L_E_T_) VALUES
+('01', 'C00001', '01', 'TECH SOLUTIONS LTDA',    '12345678000199', 'SP', ' '),
+('01', 'C00002', '01', 'COMERCIAL PAULISTA S/A', '98765432000155', 'RJ', ' ');
