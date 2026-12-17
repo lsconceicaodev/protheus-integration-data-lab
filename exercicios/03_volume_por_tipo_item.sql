@@ -1,6 +1,7 @@
--- Objetivo: A controladoria quer saber quanto foi vendido (soma do valor total dos itens) agrupado por tipo de produto (PA vs SV). (Atenção: o que deve acontecer com o item PROD-ERR-99 que não tem cadastro na SB1010? Trate para não aparecer nulo).
+/* Objetivo: A controladoria quer saber quanto foi vendido (soma do valor total dos itens) agrupado por tipo de produto (PA vs SV). 
+(Atenção: o que deve acontecer com o item PROD-ERR-99 que não tem cadastro na SB1010? Trate para não aparecer nulo).
 
--- Conceito: Utilizei o SUM para pegar o total de itens vendidos, enfatizando com COALESCE os itens que estavam sem NF e sem cadastro no banco.
+Conceito: Utilizei o SUM para pegar o total de itens vendidos, enfatizando com COALESCE os itens que estavam sem NF e sem cadastro no banco. */
 
 SELECT
 SC6.C6_PRODUTO AS PRODUTO,

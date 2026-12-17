@@ -1,6 +1,8 @@
--- Objetivo: O time comercial precisa listar apenas os itens cadastrados como Serviço (B1_TIPO = 'SV') que estejam ativos, exibindo código e descrição em ordem alfabética pela descrição.
+/* Objetivo: O time comercial precisa listar apenas os itens cadastrados como Serviço (B1_TIPO = 'SV') que estejam ativos, 
+exibindo código e descrição em ordem alfabética pela descrição.
 
--- Conceito: Listar somente itens de 'Serviço' (SV) ativos. O pedido exige colunas de Código, Descrição e Serviço; colocados em ordem alfabetica pela descrição.
+Conceito: Listar somente itens de 'Serviço' (SV) ativos. 
+O pedido exige colunas de Código, Descrição e Serviço; colocados em ordem alfabetica pela descrição. */
 
 SELECT
     SB1.B1_COD AS CODIGO,
