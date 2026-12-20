@@ -1,5 +1,6 @@
 SELECT
 *
-FROM
+FROM SC6010 SC6
 WHERE
+SC6.D_E_L_E_T_ = ' '
 ;
