@@ -3,7 +3,7 @@
 Laboratório prático de estudos voltado à modelagem relacional, consultas analíticas SQL e fluxo de integração comercial, fiscal e financeira do **ERP TOTVS Protheus**, simulado em **SQLite**.
 
 ## Objetivo do Projeto
-Como estudante de Análise e Desenvolvimento de Sistemas (UniFatecie) com experiência prévia em suporte operacional e consultas SQL, criei este laboratório para praticar na prática:
+Como estudante de Análise e Desenvolvimento de Sistemas com experiência prévia em suporte operacional e consultas SQL, criei este laboratório para praticar na prática:
 * A leitura e o relacionamento entre tabelas reais do dicionário de dados do Protheus (`SC5010`, `SC6010`, `SF2010`, `SE1010`, `SA1010` e `SB1010`).
 * O tratamento de regras específicas do ERP, como exclusão lógica (`D_E_L_E_T_`), chaves compostas multi-filial e higienização de campos vazios (`COALESCE` / `NULLIF` / `TRIM`).
 * A estruturação de consultas consolidadas prontas para consumo por APIs ou sistemas externos.
