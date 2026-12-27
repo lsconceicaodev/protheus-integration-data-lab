@@ -14,20 +14,20 @@ SELECT
 FROM SC5010 SC5 -- Tabela Base
 INNER JOIN SC6010 SC6 /* INNER JOIN permite que o Pedido nao existe sem itens; 
 traz apenas pares ativos nos dois lados */
-    ON SC6.C6_FILIAL = SC5.C5_FILIAL
-    AND SC6.C6_NUM = SC5.C5_NUM
-    AND SC6.D_E_L_E_T_ = ' '
-LEFT JOIN SA1010 SA1
-    ON SA1.A1_FILIAL = SC5.C5_FILIAL
-    AND SA1.A1_COD = SC5.C5_CLIENTE
-    AND SA1.A1_LOJA = SC5.C5_LOJACLI
-    AND SA1.D_E_L_E_T_ = ' '
-LEFT JOIN SB1010 SB1
-    ON SB1.B1_FILIAL = SC6.C6_FILIAL
-    AND SB1.B1_COD = SC6.C6_PRODUTO
-    AND SB1.D_E_L_E_T_ = ' '
-WHERE
+    ON SC6.C6_FILIAL = SC5.C5_FILIAL -- Chama apenas registros da mesma filial
+    AND SC6.C6_NUM = SC5.C5_NUM -- Chave de negocio que liga item ao pedido
+    AND SC6.D_E_L_E_T_ = ' ' -- Filtro de exclusão lógica
+LEFT JOIN SA1010 SA1 -- Mantem o pedido visivel mesmo se o cliente não estiver cadastrado.
+    ON SA1.A1_FILIAL = SC5.C5_FILIAL -- Mesma filial
+    AND SA1.A1_COD = SC5.C5_CLIENTE -- Código que vem do SC5
+    AND SA1.A1_LOJA = SC5.C5_LOJACLI -- Evita duplicidade em caso de mais lojas
+    AND SA1.D_E_L_E_T_ = ' ' -- Filtro de exclusão lógica para evitar anulação do LEFT JOIN
+LEFT JOIN SB1010 SB1 -- Mantem o item visivel mesmo se o item não estiver cadastrado
+    ON SB1.B1_FILIAL = SC6.C6_FILIAL -- Mesma filial
+    AND SB1.B1_COD = SC6.C6_PRODUTO -- Código de produto que vem do item de pedido
+    AND SB1.D_E_L_E_T_ = ' ' -- Filtro de exclusão lógica para manter apenas os cadastros ativos.
+WHERE -- Filtra a tabela principal (Se estiver excluido (*) no cabeçalho de pedido, não aparece)
     SC5.D_E_L_E_T_ = ' '
-ORDER BY
-    SC5.C5_NUM ASC,
-    SC6.C6_ITEM ASC;
+ORDER BY -- Literalmente "Ordene por" ...
+    SC5.C5_NUM ASC, -- número de pedido crescente (1,2,3...)
+    SC6.C6_ITEM ASC; -- item crescente (1,2,3...)
